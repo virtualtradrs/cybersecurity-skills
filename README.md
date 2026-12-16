@@ -2,6 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Links: hand-checked](https://img.shields.io/badge/links-hand--checked-brightgreen.svg)](#link-health)
+[![Docs CI](https://github.com/virtualtradrs/cybersecurity-skills/actions/workflows/docs.yml/badge.svg)](https://github.com/virtualtradrs/cybersecurity-skills/actions/workflows/docs.yml)
 
 **The goal of this repository:** *a curated, skill-by-skill guide to modern cybersecurity — what each core
 skill actually requires, what beginner / intermediate / advanced looks like, and the best free or
@@ -50,7 +51,9 @@ you are entitled to attack (see the [ethics rule](CONTRIBUTING.md#the-ethics-rul
 - [How to use this without lying to yourself](#how-to-use-this-without-lying-to-yourself)
 - [Companion pages](#companion-pages)
 - [Link health](#link-health)
+- [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
+- [License](#license)
 
 ## How to read the level tags
 
@@ -310,8 +313,8 @@ does not.
   not tell you about your exposure. [beginner]
 - <https://zeltser.com/security-incident-log-review-checklist/> — a free incident log review checklist from
   SANS instructor Lenny Zeltser; use it as the structure of your first 50 triages. [beginner]
-- <https://docs.splunk.com/Documentation/Splunk/latest/SearchTutorial/WelcometotheSearchTutorial> — the
-  official Splunk search tutorial; the search language matters less than learning to ask questions of data in
+- <https://help.splunk.com/en/splunk-enterprise/search> — the
+  official Splunk search manual; the search language matters less than learning to ask questions of data in
   order. [beginner]
 - <https://www.elastic.co/guide/en/kibana/current/kuery-query.html> — Kibana Query Language, so you can work
   in the other very common stack without re-learning the concept. [beginner]
@@ -632,6 +635,22 @@ Two documented exceptions, both of which answer `200` to a normal request:
   GitHub repository instead, which resolves reliably.
 
 `403` responses (bot protection on an ordinary page) and any other non-`200` result were not shipped.
+`docs.splunk.com` now answers automated checks with `503`, so the Splunk entry points at
+`help.splunk.com`, which resolves. `www.gnu.org` publishes only an IPv6 address, so a machine without
+IPv6 reports it as unreachable; that link is fine.
+
+## Troubleshooting
+
+**A link returns `403`, `429` or `503` instead of loading.** That is the host refusing an automated
+check, not a dead link — open the URL in a browser before reporting it. A `000` result usually means
+the connection never completed.
+
+**A resource has moved behind a sign-up or a price.** The level tags describe the skill, not the
+vendor. Replace the entry with an equivalent free source and say in the PR what you swapped and why.
+
+**You cannot tell which level you are at.** Run the self-check for that skill honestly, from memory,
+with the docs open. If you cannot do it, you are at the level below; that is the whole point of the
+self-check.
 
 ## Contributing
 
@@ -642,3 +661,7 @@ defensive-first ethics rule, and do not invent numbers.
 ## License
 
 MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Virtual Traders.
+
+---
+
+*If this saved you some time, a star helps other people find it — that is all we ask.*
